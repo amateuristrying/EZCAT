@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- The API key is encrypted with a device-bound Keystore key; it cannot be restored elsewhere. -->
+    <exclude domain="sharedpref" path="ezcat_secure.xml" />
+    <exclude domain="database" path="cat_questions.db" />
+</full-backup-content>
