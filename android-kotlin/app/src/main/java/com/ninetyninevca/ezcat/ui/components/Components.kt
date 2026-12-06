@@ -1,5 +1,8 @@
 package com.ninetyninevca.ezcat.ui.components
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
@@ -78,11 +81,22 @@ import com.ninetyninevca.ezcat.ui.theme.ezText
 
 @Composable
 fun EzLogo(width: Dp, modifier: Modifier = Modifier) {
-    Image(
-        painter = painterResource(R.drawable.ezcat_logo),
-        contentDescription = "EZCAT logo — Practice Smart. Crack CAT.",
-        modifier = modifier.size(width, width * 1.05f),
-    )
+    Column(
+        modifier.width(width).semantics(mergeDescendants = true) { contentDescription = "EZCAT logo. Practice Smart. Crack CAT." },
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Image(
+            painter = painterResource(R.drawable.ez_mark),
+            contentDescription = null,
+            modifier = Modifier.fillMaxWidth(0.78f).aspectRatio(57.6f / 32.7f),
+        )
+        Spacer(Modifier.height(width * 0.07f))
+        Text(
+            "Practice Smart. Crack CAT.",
+            style = ezText((width.value * 0.075f).coerceIn(12f, 20f).sp, FontWeight.SemiBold, Ez.TextSecondary, letterSpacing = (-0.1).sp),
+            maxLines = 1,
+        )
+    }
 }
 
 @Composable
