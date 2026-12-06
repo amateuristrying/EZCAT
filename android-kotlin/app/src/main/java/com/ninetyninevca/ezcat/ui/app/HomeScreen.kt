@@ -1,5 +1,6 @@
 package com.ninetyninevca.ezcat.ui.app
 
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -121,7 +122,7 @@ fun HomeScreen(vm: AppViewModel, onSignedOut: () -> Unit) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 10.dp)) {
             // Header
             Row(Modifier.fillMaxWidth().reveal(0), verticalAlignment = Alignment.CenterVertically) {
-                Image(painterResource(R.drawable.ezcat_logo), "EZCAT", Modifier.size(64.dp, 52.dp), contentScale = ContentScale.Crop)
+                Image(painterResource(R.drawable.ez_mark), "EZCAT", Modifier.height(30.dp).aspectRatio(57.6f / 32.7f))
                 Box(Modifier.weight(1f))
                 Box(Modifier.size(44.dp).clip(CircleShape).background(Ez.Background).pressable { notifOpen = true }, contentAlignment = Alignment.Center) {
                     Box(Modifier.wiggle(14f, 2600)) { Emoji("🔔", 18) }
