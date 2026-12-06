@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "ez" from the EZCAT wordmark: Inter ExtraBold outlines, tightened and emboldened, sized for the adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#000000" android:strokeColor="#000000" android:strokeWidth="1.6"
+        android:strokeLineJoin="miter" android:pathData="M41.2 69.54Q36.49 69.54 33.06 67.67Q29.64 65.79 27.82 62.32Q26 58.84 26 54.01Q26 49.38 27.82 45.87Q29.64 42.37 32.98 40.41Q36.32 38.46 40.85 38.46Q44.03 38.46 46.69 39.46Q49.34 40.45 51.3 42.41Q53.25 44.36 54.32 47.22Q55.38 50.08 55.38 53.82V56.2H29.34V50.72H50.91L46.51 52.02Q46.51 49.92 45.88 48.41Q45.25 46.9 44.01 46.09Q42.77 45.28 40.93 45.28Q39.1 45.28 37.83 46.1Q36.57 46.92 35.91 48.39Q35.25 49.86 35.25 51.83V55.77Q35.25 58.08 36.01 59.63Q36.78 61.18 38.16 61.95Q39.53 62.72 41.37 62.72Q42.63 62.72 43.67 62.37Q44.71 62.02 45.45 61.32Q46.19 60.62 46.57 59.62L54.95 61Q54.2 63.58 52.35 65.51Q50.5 67.44 47.69 68.49Q44.87 69.54 41.2 69.54ZM56.23 68.97V63.56L70.27 46.38V46.2H56.69V38.84H81.49V44.79L68.47 61.43V61.62H82V68.97Z" />
+</vector>
