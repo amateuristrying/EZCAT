@@ -15,12 +15,28 @@ android {
         applicationId = "com.ninetyninevca.ezcat"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        // CI passes -PversionCode / -PversionName from the release tag.
+        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 2
+        versionName = (findProperty("versionName") as String?) ?: "2.0.0"
+    }
+
+    // Release signing comes from the environment (GitHub Actions secrets), never from the repo.
+    // Without it, a local release build falls back to the debug key so it can still be installed for testing.
+    val releaseKeystore = System.getenv("EZCAT_KEYSTORE_PATH")?.let { file(it) }?.takeIf { it.exists() }
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = System.getenv("EZCAT_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("EZCAT_KEY_ALIAS")
+                keyPassword = System.getenv("EZCAT_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
